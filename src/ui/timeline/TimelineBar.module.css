@@ -1,0 +1,269 @@
+/* ── Timeline Bar ── */
+
+.timeline {
+  grid-area: timeline;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 var(--space-4);
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  z-index: 50;
+  user-select: none;
+}
+
+.timeline.historyMode {
+  border-top-color: var(--accent);
+  background: color-mix(in srgb, var(--bg-surface) 95%, var(--accent) 5%);
+}
+
+/* ── Transport Controls ── */
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.controlBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: none;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  color: var(--text-tertiary);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.controlBtn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.controlBtn:active {
+  transform: scale(0.92);
+}
+
+.playBtn {
+  color: var(--text-primary);
+}
+
+.historyMode .playBtn {
+  color: var(--accent);
+}
+
+/* ── Scrubber ── */
+
+.scrubber {
+  flex: 1;
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.track {
+  width: 100%;
+  height: 2px;
+  background: var(--border-visible);
+  border-radius: var(--radius-full);
+  position: relative;
+}
+
+/* Expand hit area for easier clicking */
+.track::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  bottom: -8px;
+  left: 0;
+  right: 0;
+}
+
+.trackFill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: var(--accent);
+  border-radius: var(--radius-full);
+  transition: width 0.1s linear;
+  pointer-events: none;
+}
+
+.cursor {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  border-radius: var(--radius-full);
+  box-shadow: 0 0 8px var(--accent-dim);
+  transition: left 0.1s linear, transform 0.15s ease;
+  pointer-events: none;
+}
+
+.cursor.cursorLive {
+  box-shadow: 0 0 8px var(--accent-dim), 0 0 2px var(--accent);
+}
+
+.cursor.cursorDragging {
+  transform: translate(-50%, -50%) scale(1.4);
+  transition: left 0s, transform 0.1s ease;
+  box-shadow: 0 0 12px var(--accent);
+}
+
+/* ── Hover indicator ── */
+
+.hoverLine {
+  position: absolute;
+  top: -16px;
+  bottom: -4px;
+  width: 1px;
+  background: var(--text-tertiary);
+  opacity: 0.5;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.hoverTooltip {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-secondary);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 1px 4px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ── Range labels ── */
+
+.rangeLabels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-tertiary);
+  pointer-events: none;
+  line-height: 1;
+}
+
+/* ── Speed button ── */
+
+.speedBtn {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  min-width: 32px;
+  text-align: center;
+  padding: var(--space-1) var(--space-1);
+  border: none;
+  background: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.speedBtn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.speedBtn.speedActive {
+  color: var(--accent);
+}
+
+/* ── LIVE button ── */
+
+.liveBtn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border: none;
+  background: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.liveBtn.active {
+  color: var(--severity-1);
+}
+
+.liveBtn:not(.active) {
+  color: var(--text-tertiary);
+}
+
+.liveBtn:not(.active):hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.liveBtn.active:hover {
+  background: color-mix(in srgb, var(--severity-1) 10%, transparent);
+}
+
+.liveDot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: currentColor;
+}
+
+.liveBtn.active .liveDot {
+  box-shadow: 0 0 6px var(--severity-1);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ── Time display block ── */
+
+.timeBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 80px;
+}
+
+.dateDisplay {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-tertiary);
+  line-height: 1;
+}
+
+.timeDisplay {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.2;
+}
+
+.historyMode .timeDisplay {
+  color: var(--accent);
+}

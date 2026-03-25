@@ -1,0 +1,201 @@
+/* ═══════════════════════════════════════
+   GlobeView — HUD + Compass + Loading
+   ═══════════════════════════════════════ */
+
+.container {
+  grid-area: globe;
+  position: relative;
+  overflow: hidden;
+  background: #000;
+}
+
+.cesiumContainer {
+  width: 100%;
+  height: 100%;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ── SVG Reticle (replaces crosshair) ── */
+
+.reticle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  opacity: 0.18;
+}
+
+/* ── Scan Lines ── */
+
+.scanLines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(255, 255, 255, 0.012) 3px,
+    rgba(255, 255, 255, 0.012) 4px
+  );
+}
+
+/* ── Vignette ── */
+
+.vignette {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 60%,
+    rgba(0, 0, 0, 0.4) 100%
+  );
+}
+
+/* ── HUD Corner Brackets ── */
+
+.hudCorner {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  opacity: 0.1;
+}
+
+.topLeft {
+  top: 12px;
+  left: 12px;
+  border-top: 1px solid var(--text-primary);
+  border-left: 1px solid var(--text-primary);
+}
+
+.topRight {
+  top: 12px;
+  right: 12px;
+  border-top: 1px solid var(--text-primary);
+  border-right: 1px solid var(--text-primary);
+}
+
+.bottomLeft {
+  bottom: 12px;
+  left: 12px;
+  border-bottom: 1px solid var(--text-primary);
+  border-left: 1px solid var(--text-primary);
+}
+
+.bottomRight {
+  bottom: 12px;
+  right: 12px;
+  border-bottom: 1px solid var(--text-primary);
+  border-right: 1px solid var(--text-primary);
+}
+
+/* ── Scan Sweep ── */
+
+.scanSweep {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.6) 30%,
+    rgba(255, 255, 255, 0.8) 50%,
+    rgba(255, 255, 255, 0.6) 70%,
+    transparent 100%
+  );
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scanActive {
+  animation: sweep 1.5s ease-out forwards;
+}
+
+@keyframes sweep {
+  0% {
+    top: 0;
+    opacity: 0.8;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+/* ── Compass ── */
+
+.compass {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  pointer-events: auto;
+}
+
+.compassRing {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--border-visible);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 5, 5, 0.7);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+}
+
+.compassRing:hover {
+  border-color: var(--text-tertiary);
+}
+
+.compassNeedle {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+  transition: transform var(--transition-base);
+}
+
+/* ── Loading Overlay ── */
+
+.loadingOverlay {
+  position: absolute;
+  bottom: var(--space-4);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  background: rgba(5, 5, 5, 0.8);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  pointer-events: auto;
+}

@@ -1,0 +1,25 @@
+.layout {
+  display: grid;
+  grid-template-rows: var(--titlebar-height) 1fr var(--timeline-height) var(--statusbar-height);
+  grid-template-columns: var(--sidebar-left-width) 1fr var(--sidebar-right-width);
+  grid-template-areas:
+    "titlebar  titlebar  titlebar"
+    "sidebar-l globe     sidebar-r"
+    "timeline  timeline  timeline"
+    "status    status    status";
+  height: 100vh;
+  width: 100vw;
+  background: var(--bg-deep);
+}
+
+.layout.left-collapsed {
+  grid-template-columns: var(--sidebar-left-collapsed) 1fr var(--sidebar-right-width);
+}
+
+.layout.right-collapsed {
+  grid-template-columns: var(--sidebar-left-width) 1fr 0px;
+}
+
+.layout.left-collapsed.right-collapsed {
+  grid-template-columns: var(--sidebar-left-collapsed) 1fr 0px;
+}

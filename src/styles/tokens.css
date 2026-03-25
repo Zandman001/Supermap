@@ -1,0 +1,108 @@
+/* ═══════════════════════════════════════
+   VANTAGE Design Tokens
+   "The world in your hands."
+   ═══════════════════════════════════════ */
+
+:root {
+  /* ── Background ── */
+  --bg-deep: #050505;
+  --bg-surface: #0D0D0D;
+  --bg-elevated: #161616;
+  --bg-hover: #1F1F1F;
+  --bg-active: #252525;
+
+  /* ── Text ── */
+  --text-primary: #FFFFFF;
+  --text-secondary: #A0A0A0;
+  --text-tertiary: #5A5A5A;
+  --text-disabled: #3A3A3A;
+
+  /* ── Accent (customizable) ── */
+  --accent: #FFFFFF;
+  --accent-dim: rgba(255, 255, 255, 0.20);
+  --accent-glow: rgba(255, 255, 255, 0.08);
+  --accent-hover: rgba(255, 255, 255, 0.12);
+
+  /* ── Borders ── */
+  --border-subtle: #1A1A1A;
+  --border-visible: #2A2A2A;
+  --border-focus: var(--accent);
+
+  /* ── Data Layer Colors ── */
+  --color-flight: #4A9EFF;
+  --color-military: #78909C;
+  --color-ship: #00BFA5;
+  --color-satellite: #B388FF;
+  --color-earthquake: #FF5252;
+  --color-fire: #FF8A65;
+  --color-weather: #80DEEA;
+  --color-lightning: #FFFF00;
+  --color-conflict: #FF1744;
+  --color-air-quality: #76FF03;
+  --color-cable: #FFAB40;
+  --color-news: #E0E0E0;
+  --color-iss: #FFD54F;
+  --color-webcam: #26C6DA;
+  --color-mapillary: #00C853;
+  --color-traffic-cam: #F57C00;
+
+  /* ── Severity Scale ── */
+  --severity-1: #4CAF50;
+  --severity-2: #FFC107;
+  --severity-3: #FF9800;
+  --severity-4: #F44336;
+  --severity-5: #D50000;
+
+  /* ── Typography ── */
+  --font-mono: 'Space Mono', 'JetBrains Mono', monospace;
+  --font-sans: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+
+  --text-xs: 0.6875rem;    /* 11px */
+  --text-sm: 0.75rem;      /* 12px */
+  --text-base: 0.8125rem;  /* 13px */
+  --text-md: 0.875rem;     /* 14px */
+  --text-lg: 1rem;         /* 16px */
+  --text-xl: 1.25rem;      /* 20px */
+  --text-2xl: 1.5rem;      /* 24px */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+
+  /* ── Spacing ── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* ── Layout ── */
+  --sidebar-left-width: 240px;
+  --sidebar-left-collapsed: 48px;
+  --sidebar-right-width: 320px;
+  --toolbar-height: 40px;
+  --statusbar-height: 28px;
+  --timeline-height: 40px;
+  --titlebar-height: 38px;
+
+  /* ── Radii ── */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+
+  /* ── Transitions ── */
+  --transition-fast: 100ms ease;
+  --transition-base: 200ms ease;
+  --transition-slow: 400ms ease;
+
+  /* ── Shadows ── */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.7);
+  --shadow-tooltip: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
